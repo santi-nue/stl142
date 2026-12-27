@@ -76,9 +76,9 @@ public class MainActivity extends AppCompatActivity {
         String savedUri = getSharedPreferences(PREFS, MODE_PRIVATE)
                 .getString(KEY_URI, null);
 
-        if (savedUri != null) {
-            loadAndRun(Uri.parse(savedUri));
-        }
+        // if (savedUri != null) {
+          //   loadAndRun(Uri.parse(savedUri));
+       //  }
     }
 
 
