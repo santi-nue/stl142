@@ -40,5 +40,5 @@ configurations.configureEach {
 
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.0'
-    implementation 'com.faendir.rhino-android:6.5.0'
+    implementation 'com.faendir.rhino:rhino-android:1.6.0'
 }
