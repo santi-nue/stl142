@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "RhinojsApp"
-include(":app")
+rootProject.name = "RhinoJsRunner"
+include ':app'
