@@ -33,6 +33,10 @@ android {
 configurations.configureEach {
     resolutionStrategy {
         force 'org.mozilla:rhino:1.7.15'
+
+        force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
     }
 }
 
