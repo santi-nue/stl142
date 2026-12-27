@@ -81,29 +81,34 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void loadAndRun(Uri uri) {
-        status.setText("Loading " + uri.getLastPathSegment() + " ...");
 
-        executor.execute(() -> {
-            try {
-                String source = readText(uri);
-                runRhino(source, uri.toString());
+private void loadAndRun(Uri uri) {
+    status.setText("Loading " + uri.getLastPathSegment() + " ...");
 
-                runOnUiThread(() ->
-                        status.setText("Running: " + uri.getLastPathSegment()));
-            } catch (Exception e) {
-                runOnUiThread(() -> {
-                    status.setText("Error: " + e.getMessage());
-                    Toast.makeText(
-                            this,
-                            e.getMessage(),
-                            Toast.LENGTH_LONG
-                    ).show();
-                });
-            }
-        });
-    }
+    executor.execute(() -> {
+        try {
+            String source = readText(uri);
+            runRhino(source, uri.toString());
 
+            runOnUiThread(() ->
+                    status.setText("Running: " + uri.getLastPathSegment()));
+        } catch (Throwable t) {
+            android.util.Log.e("RHINO_APP", "Script failed", t);
+
+            runOnUiThread(() -> {
+                status.setText("Error: " + t);
+                Toast.makeText(
+                        this,
+                        String.valueOf(t),
+                        Toast.LENGTH_LONG
+                ).show();
+            });
+        }
+    });
+}
+
+
+    
     private String readText(Uri uri) throws Exception {
         StringBuilder sb = new StringBuilder();
 
