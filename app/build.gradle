@@ -30,6 +30,12 @@ android {
     }
 }
 
+configurations.configureEach {
+    resolutionStrategy {
+        force 'org.mozilla:rhino:1.7.15'
+    }
+}
+
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'org.mozilla:rhino:1.7.15'
